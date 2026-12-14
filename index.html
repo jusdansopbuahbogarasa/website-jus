@@ -1,0 +1,381 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boga Rasa - Jus dan Sop Buah Potong</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f1f8f1;
+  color: #263b2b;
+}
+
+header {
+  background: #176b3a;
+  color: white;
+  text-align: center;
+  padding: 25px 12px;
+}
+
+header h1 {
+  margin: 5px;
+  font-size: 27px;
+}
+
+.banner {
+  background: #d9f5d8;
+  text-align: center;
+  padding: 25px 15px;
+}
+
+section { padding: 15px; }
+
+.judul {
+  text-align: center;
+  color: #176b3a;
+}
+
+.produk {
+  background: white;
+  padding: 20px;
+  margin-bottom: 15px;
+  border-radius: 15px;
+  text-align: center;
+  box-shadow: 0 3px 10px #00000010;
+}
+
+.buah { font-size: 50px; }
+
+.harga {
+  color: #168344;
+  font-weight: bold;
+  font-size: 18px;
+}
+
+button {
+  border: none;
+  border-radius: 25px;
+  padding: 12px 18px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.btn-tambah {
+  background: #176b3a;
+  color: white;
+}
+
+.keranjang, .form-pesan {
+  background: white;
+  margin: 15px;
+  padding: 18px;
+  border-radius: 15px;
+}
+
+.item {
+  border-bottom: 1px solid #ddd;
+  padding: 12px 0;
+}
+
+.item-atas, .jumlah, .total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.jumlah { justify-content: flex-start; margin-top: 10px; }
+
+.btn-kecil {
+  background: #d9f5d8;
+  color: #176b3a;
+}
+
+.btn-hapus {
+  background: #ffe3e3;
+  color: #bb2222;
+}
+
+.total {
+  margin-top: 18px;
+  font-size: 19px;
+  font-weight: bold;
+  color: #176b3a;
+}
+
+label {
+  display: block;
+  font-weight: bold;
+  margin: 15px 0 7px;
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #ccc;
+  border-radius: 9px;
+  font-size: 16px;
+}
+
+textarea { min-height: 75px; }
+
+.btn-checkout {
+  background: #20a653;
+  color: white;
+  width: 100%;
+  margin-top: 20px;
+  padding: 15px;
+  font-size: 16px;
+}
+
+footer {
+  background: #176b3a;
+  color: white;
+  text-align: center;
+  padding: 20px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>🍹 BOGA RASA</h1>
+<p>Jus dan Sop Buah Potong</p>
+<p>Segar • Sehat • Nikmat</p>
+</header>
+
+<div class="banner">
+<h2>Selamat Datang!</h2>
+<p>Nikmati jus dan sop buah segar dari bahan pilihan berkualitas.</p>
+<p>❤️ Dibuat segar setiap hari</p>
+</div>
+
+<section>
+<h2 class="judul">🍓 MENU KAMI</h2>
+<div id="daftar-produk"></div>
+</section>
+
+<section>
+<h2 class="judul">🛒 KERANJANG BELANJA</h2>
+
+<div class="keranjang">
+<div id="isi-keranjang">
+Keranjang masih kosong.
+</div>
+
+<div class="total">
+<span>Total Belanja</span>
+<span id="total">Rp0</span>
+</div>
+</div>
+</section>
+
+<section>
+<h2 class="judul">📦 DATA PEMESANAN</h2>
+
+<div class="form-pesan">
+
+<label>Nama pelanggan</label>
+<input id="nama" placeholder="Nama kamu">
+
+<label>Jenis pesanan</label>
+<select id="jenis" onchange="ubahJenis()">
+<option value="Antar ke alamat">Pesan dan diantar</option>
+<option value="Ambil sendiri di toko">Ambil sendiri di toko</option>
+</select>
+
+<div id="bagian-alamat">
+<label>Alamat pengantaran</label>
+<textarea id="alamat" placeholder="Alamat lengkap"></textarea>
+</div>
+
+<label>Catatan pesanan</label>
+<textarea id="catatan" placeholder="Contoh: gula sedikit, tanpa es"></textarea>
+
+<button class="btn-checkout" onclick="checkout()">
+💬 PESAN SEKARANG VIA WHATSAPP
+</button>
+
+</div>
+</section>
+
+<footer>
+<h3>🍹 BOGA RASA</h3>
+<p>Jus dan Sop Buah Potong</p>
+<p>Terima kasih sudah berbelanja!</p>
+</footer>
+
+<script>
+
+const nomorWA = "6285322034229";
+
+const produk = [
+{id:1,nama:"Jus Alpukat",emoji:"🥑",harga:12000},
+{id:2,nama:"Jus Mangga",emoji:"🥭",harga:10000},
+{id:3,nama:"Jus Apel",emoji:"🍎",harga:10000},
+{id:4,nama:"Jus Stroberi",emoji:"🍓",harga:12000},
+{id:5,nama:"Sop Buah",emoji:"🍨",harga:15000},
+{id:6,nama:"Sop Buah Potong",emoji:"🍉",harga:18000}
+];
+
+let keranjang = {};
+
+function rupiah(angka) {
+return "Rp" + angka.toLocaleString("id-ID");
+}
+
+function tampilProduk() {
+let html = "";
+
+produk.forEach(p => {
+html += `
+<div class="produk">
+<div class="buah">${p.emoji}</div>
+<h3>${p.nama}</h3>
+<p class="harga">${rupiah(p.harga)}</p>
+<button class="btn-tambah" onclick="tambah(${p.id})">
++ Tambah ke Keranjang
+</button>
+</div>`;
+});
+
+document.getElementById("daftar-produk").innerHTML = html;
+}
+
+function tambah(id) {
+keranjang[id] = (keranjang[id] || 0) + 1;
+tampilKeranjang();
+}
+
+function ubahJumlah(id, perubahan) {
+keranjang[id] += perubahan;
+
+if (keranjang[id] <= 0) {
+delete keranjang[id];
+}
+
+tampilKeranjang();
+}
+
+function hapus(id) {
+delete keranjang[id];
+tampilKeranjang();
+}
+
+function tampilKeranjang() {
+let html = "";
+let total = 0;
+let adaBarang = false;
+
+produk.forEach(p => {
+let jumlah = keranjang[p.id] || 0;
+
+if (jumlah > 0) {
+adaBarang = true;
+let subtotal = jumlah * p.harga;
+total += subtotal;
+
+html += `
+<div class="item">
+<div class="item-atas">
+<strong>${p.emoji} ${p.nama}</strong>
+<strong>${rupiah(subtotal)}</strong>
+</div>
+<div class="jumlah">
+<button class="btn-kecil" onclick="ubahJumlah(${p.id},-1)">−</button>
+<strong>${jumlah}</strong>
+<button class="btn-kecil" onclick="ubahJumlah(${p.id},1)">+</button>
+<button class="btn-hapus" onclick="hapus(${p.id})">Hapus</button>
+</div>
+</div>`;
+}
+});
+
+if (!adaBarang) {
+html = '<p>Keranjang masih kosong. Silakan pilih produk.</p>';
+}
+
+document.getElementById("isi-keranjang").innerHTML = html;
+document.getElementById("total").innerText = rupiah(total);
+}
+
+function ubahJenis() {
+let jenis = document.getElementById("jenis").value;
+document.getElementById("bagian-alamat").style.display =
+jenis === "Antar ke alamat" ? "block" : "none";
+}
+
+function checkout() {
+
+let nama = document.getElementById("nama").value.trim();
+let jenis = document.getElementById("jenis").value;
+let alamat = document.getElementById("alamat").value.trim();
+let catatan = document.getElementById("catatan").value.trim();
+
+if (!nama) {
+alert("Silakan isi nama pelanggan.");
+return;
+}
+
+if (jenis === "Antar ke alamat" && !alamat) {
+alert("Silakan isi alamat pengantaran.");
+return;
+}
+
+let total = 0;
+let pesan = "";
+
+produk.forEach(p => {
+let jumlah = keranjang[p.id] || 0;
+
+if (jumlah > 0) {
+let subtotal = jumlah * p.harga;
+total += subtotal;
+pesan += p.nama + " x " + jumlah + " = " + rupiah(subtotal) + "\n";
+}
+});
+
+if (total === 0) {
+alert("Keranjang masih kosong. Pilih produk dahulu.");
+return;
+}
+
+let teks =
+"🍹 PESANAN BOGA RASA\n" +
+"Jus dan Sop Buah Potong\n\n" +
+"Nama: " + nama + "\n\n" +
+"DETAIL PESANAN:\n" + pesan +
+"\nTOTAL: " + rupiah(total) + "\n\n" +
+"Jenis pesanan: " + jenis + "\n";
+
+if (jenis === "Antar ke alamat") {
+teks += "Alamat: " + alamat + "\n";
+}
+
+if (catatan) {
+teks += "Catatan: " + catatan + "\n";
+}
+
+teks += "\nMohon konfirmasi pesanan dan ongkos kirim. Terima kasih.";
+
+let url = "https://wa.me/" + nomorWA + "?text=" + encodeURIComponent(teks);
+
+window.location.href = url;
+}
+
+tampilProduk();
+tampilKeranjang();
+ubahJenis();
+
+</script>
+
+</body>
+</html>
