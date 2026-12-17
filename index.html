@@ -4,7 +4,15 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Boga Rasa - Jus dan Sop Buah Potong</title>
-<style>
+.foto-produk {
+    display: block;
+    width: 100%;
+    max-width: 220px;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin: 0 auto 10px;
+}<style>
 * { box-sizing: border-box; }
 body { margin:0; font-family:Arial,sans-serif; background:#f1f8f1; color:#263b2b; }
 header { background:#176b3a; color:white; text-align:center; padding:25px 12px; }
@@ -151,11 +159,11 @@ const produk = [
   {id:13,kategori:"Single Jus",nama:"Jus Mangga",emoji:"🥭",harga:13000,foto:"foto-17.jpg"},
   {id:14,kategori:"Single Jus",nama:"Jus Sirsak",emoji:"🍈",harga:13000,foto:"foto-23.jpg"},
   {id:15,kategori:"Single Jus",nama:"Jus Nanas",emoji:"🍍",harga:13000,foto:"foto-02.jpg"},
-  {id:16,kategori:"Single Jus",nama:"Jus Terong Belanda",emoji:"🍅",harga:13000, :"foto-26.jpg"}, 
+  {id:16,kategori:"Single Jus",nama:"Jus Terong Belanda",emoji:"🍅",harga:13000,foto:"foto-26.jpg"},
   {id:17,kategori:"Single Jus",nama:"Jus Strawberry",emoji:"🍓",harga:13000,foto:"foto-24.jpg"},
   {id:18,kategori:"Single Jus",nama:"Jus Apel",emoji:"🍎",harga:15000,foto:"foto-31.jpg"},
   {id:19,kategori:"Single Jus",nama:"Jus Pir",emoji:"🍐",harga:15000,foto:"foto-32.jpg"},
-  {id:20,kategori:"Single Jus",nama:"Jus Sunkis",emoji:"🍊",harga:15000,foto:"foto-15.jpg"},
+  {id:20,kategori:"Single Jus",nama:"Jus Sunkis",emoji:"🍊",harga:15000,foto:"foto-27.jpg"},
   {id:21,kategori:"Single Jus",nama:"Jus Kiwi",emoji:"🥝",harga:15000},
 
   // KOMBINASI JUS
@@ -189,53 +197,53 @@ const produk = [
 ];
 
 const galeriFoto = [
-  {src:"images/foto-01.jpg",nama:'Jus Lemon'},
-  {src:"images/foto-02.jpg",nama:'Jus Nanas'},
-  {src:"images/foto-03.jpg",nama:'Jus Jambu'},
-  {src:"images/foto-04.jpg",nama:'Jus Jambu'},
-  {src:"images/foto-05.jpg",nama:'Jus Melon Mix Strawberry'},
-  {src:"images/foto-06.jpg",nama:'Jus Sirsak Mix Strawberry'},
-  {src:"images/foto-07.jpg",nama:'Jus Pisang Mix Strawberry'},
-  {src:"images/foto-08.jpg",nama:'Jus Wortel Mix Jeruk'},
-  {src:"images/foto-09.jpg",nama:'Jus Tomat Mix Jeruk'},
-  {src:"images/foto-10.jpg",nama:'Jus Pisang Mix Strawberry'},
-  {src:"images/foto-11.jpg",nama:'Jus Jambu + Apel + Lemon'},
-  {src:"images/foto-12.jpg",nama:'Jus Wortel + Belimbing + Jeruk'},
-  {src:"images/foto-13.jpg",nama:'Jus Wortel + Apel + Lemon'},
-  {src:"images/foto-14.jpg",nama:'Jus Wortel + Lemon + Tomat'},
-  {src:"images/foto-15.jpg",nama:'Jus Jeruk'},
-  {src:"images/foto-16.jpg",nama:'Foto produk Boga Rasa'},
-  {src:"images/foto-17.jpg",nama:'Jus Mangga'},
-  {src:"images/foto-18.jpg",nama:'Jus Buah Naga'},
-  {src:"images/foto-19.jpg",nama:'Jus Wortel'},
-  {src:"images/foto-20.jpg",nama:'Jus Tomat Mix Jeruk'},
-  {src:"images/foto-21.jpg",nama:'Jus Belimbing'},
-  {src:"images/foto-22.jpg",nama:'Jus Melon'},
-  {src:"images/foto-23.jpg",nama:'Jus Sirsak'},
-  {src:"images/foto-24.jpg",nama:'Jus Strawberry'},
-  {src:"images/foto-25.jpg",nama:'Jus Semangka'},
-  {src:"images/foto-26.jpg",nama:'Jus Tomat'},
-  {src:"images/foto-27.jpg",nama:'Jus Lemon'},
-  {src:"images/foto-28.jpg",nama:'Jus Lemon'},
-  {src:"images/foto-29.jpg",nama:'Jus Pisang'},
-  {src:"images/foto-30.jpg",nama:'Jus Pepaya'},
-  {src:"images/foto-31.jpg",nama:'Jus Apel'},
-  {src:"images/foto-32.jpg",nama:'Jus Pir'},
-  {src:"images/foto-33.jpg",nama:'Jus Nanas'},
-  {src:"images/foto-34.jpg",nama:'Jus Wortel + Belimbing + Jeruk'},
-  {src:"images/foto-35.jpg",nama:'Jus Wortel + Apel + Lemon'},
-  {src:"images/foto-36.jpg",nama:'Jus Jambu + Apel + Lemon'},
-  {src:"images/foto-37.jpg",nama:'Jus Wortel + Belimbing + Jeruk'},
-  {src:"images/foto-38.jpg",nama:'Jus Wortel + Lemon + Tomat'},
-  {src:"images/foto-39.jpg",nama:'Sop Buah di Cup'},
-  {src:"images/foto-40.jpg",nama:'Sop Buah di Cup'},
-  {src:"images/foto-41.jpg",nama:'Sop Buah di Cup'},
-  {src:"images/foto-42.jpg",nama:'Sop Buah di Plastik'},
-  {src:"images/foto-43.jpg",nama:'Sop Buah di Plastik'},
-  {src:"images/foto-44.jpg",nama:'Sop Buah / Minuman Cup (foto asli)'},
-  {src:"images/foto-45.jpg",nama:'Sop Buah / Minuman Cup (foto asli)'},
-  {src:"images/foto-46.jpg",nama:'Sop Buah / Minuman Cup (foto asli)'},
-  {src:"images/foto-47.jpg",nama:'Sop Buah / Minuman Cup (foto asli)'}
+  {src:"foto-01.jpg",nama:'Jus Lemon'},
+  {src:"foto-02.jpg",nama:'Jus Nanas'},
+  {src:"foto-03.jpg",nama:'Jus Jambu'},
+  {src:"foto-04.jpg",nama:'Jus Jambu'},
+  {src:"foto-05.jpg",nama:'Jus Melon Mix Strawberry'},
+  {src:"foto-06.jpg",nama:'Jus Sirsak Mix Strawberry'},
+  {src:"foto-07.jpg",nama:'Jus Pisang Mix Strawberry'},
+  {src:"foto-08.jpg",nama:'Jus Wortel Mix Jeruk'},
+  {src:"foto-09.jpg",nama:'Jus Tomat Mix Jeruk'},
+  {src:"foto-10.jpg",nama:'Jus Pisang Mix Strawberry'},
+  {src:"foto-11.jpg",nama:'Jus Jambu + Apel + Lemon'},
+  {src:"foto-12.jpg",nama:'Jus Wortel + Belimbing + Jeruk'},
+  {src:"foto-13.jpg",nama:'Jus Wortel + Apel + Lemon'},
+  {src:"foto-14.jpg",nama:'Jus Wortel + Lemon + Tomat'},
+  {src:"foto-15.jpg",nama:'Jus Jeruk'},
+  {src:"foto-16.jpg",nama:'Foto produk Boga Rasa'},
+  {src:"foto-17.jpg",nama:'Jus Mangga'},
+  {src:"foto-18.jpg",nama:'Jus Buah Naga'},
+  {src:"foto-19.jpg",nama:'Jus Wortel'},
+  {src:"foto-20.jpg",nama:'Jus Tomat Mix Jeruk'},
+  {src:"foto-21.jpg",nama:'Jus Belimbing'},
+  {src:"foto-22.jpg",nama:'Jus Melon'},
+  {src:"foto-23.jpg",nama:'Jus Sirsak'},
+  {src:"foto-24.jpg",nama:'Jus Strawberry'},
+  {src:"foto-25.jpg",nama:'Jus Semangka'},
+  {src:"foto-26.jpg",nama:'Jus Tomat'},
+  {src:"foto-27.jpg",nama:'Jus Lemon'},
+  {src:"foto-28.jpg",nama:'Jus Lemon'},
+  {src:"foto-29.jpg",nama:'Jus Pisang'},
+  {src:"foto-30.jpg",nama:'Jus Pepaya'},
+  {src:"foto-31.jpg",nama:'Jus Apel'},
+  {src:"foto-32.jpg",nama:'Jus Pir'},
+  {src:"foto-33.jpg",nama:'Jus Nanas'},
+  {src:"foto-34.jpg",nama:'Jus Wortel + Belimbing + Jeruk'},
+  {src:"foto-35.jpg",nama:'Jus Wortel + Apel + Lemon'},
+  {src:"foto-36.jpg",nama:'Jus Jambu + Apel + Lemon'},
+  {src:"foto-37.jpg",nama:'Jus Wortel + Belimbing + Jeruk'},
+  {src:"foto-38.jpg",nama:'Jus Wortel + Lemon + Tomat'},
+  {src:"foto-39.jpg",nama:'Sop Buah di Cup'},
+  {src:"foto-40.jpg",nama:'Sop Buah di Cup'},
+  {src:"foto-41.jpg",nama:'Sop Buah di Cup'},
+  {src:"foto-42.jpg",nama:'Sop Buah di Plastik'},
+  {src:"foto-43.jpg",nama:'Sop Buah di Plastik'},
+  {src:"foto-44.jpg",nama:'Sop Buah / Minuman Cup (foto asli)'},
+  {src:"foto-45.jpg",nama:'Sop Buah / Minuman Cup (foto asli)'},
+  {src:"foto-46.jpg",nama:'Sop Buah / Minuman Cup (foto asli)'},
+  {src:"foto-47.jpg",nama:'Sop Buah / Minuman Cup (foto asli)'}
 ];
 
 let keranjang = {};
@@ -254,7 +262,7 @@ function tampilProduk() {
     produk.filter(p => p.kategori === k).forEach(p => {
       html += `
         <div class="produk">
-          ${p.foto ? `<img class="foto-produk" src="${p.foto}" alt="${p.nama}" loading="lazy">` : `<div class="buah">${p.emoji}</div>`}
+          ${p.foto ? `<img class="foto-produk" src="${p.foto ? 'images/' + p.foto.split('/').pop() : ''}" alt="${p.nama}" loading="lazy">` : `<div class="buah">${p.emoji}</div>`}
           <h3>${p.nama}</h3>
           <p class="harga">${rupiah(p.harga)}</p>
           <button class="btn-tambah" onclick="tambah(${p.id})">+ Tambah ke Keranjang</button>
@@ -268,7 +276,7 @@ function tampilProduk() {
   if (galeri) {
     galeri.innerHTML = galeriFoto.map(f => `
       <div class="produk">
-        <img class="foto-produk" src="${f.src}" alt="${f.nama}" loading="lazy">
+        <img class="foto-produk" src="images/${f.src}" alt="${f.nama}" loading="lazy">
         <h3>${f.nama}</h3>
       </div>`).join("");
   }
@@ -372,8 +380,9 @@ function checkout() {
   if (catatan) teks += "Catatan: " + catatan + "\n";
   teks += "\nMohon konfirmasi pesanan dan ongkos kirim. Terima kasih.";
 
-  const url = "https://wa.me/" + nomorWA + "?text=" + encodeURIComponent(teks);
-  window.location.href = url;
+   const url = "https://api.whatsapp.com/send?phone=" + nomorWA + "&text=" + encodeURIComponent(teks);
+
+window.location.href = url;
 }
 
 tampilProduk();
