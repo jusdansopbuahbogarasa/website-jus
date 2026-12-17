@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boga Rasa - Jus dan Sop Buah Potong</title>
+.foto-produk {
+    display: block;
+    width: 100%;
+    max-width: 220px;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin: 0 auto 10px;
+}<style>
+* { box-sizing: border-box; }
+body { margin:0; font-family:Arial,sans-serif; background:#f1f8f1; color:#263b2b; }
+header { background:#176b3a; color:white; text-align:center; padding:25px 12px; }
+header h1 { margin:5px; font-size:27px; }
+.banner { background:#d9f5d8; text-align:center; padding:25px 15px; }
+section { padding:15px; }
+.judul { text-align:center; color:#176b3a; }
+.kategori { color:#176b3a; margin:24px 4px 12px; padding-bottom:8px; border-bottom:2px solid #c8e7cd; }
+.daftar-menu { display:grid; grid-template-columns:repeat(auto-fit,minmax(145px,1fr)); gap:12px; }
+.produk { background:white; padding:16px 10px; border-radius:15px; text-align:center; box-shadow:0 3px 10px #00000010; }
+.buah { font-size:42px; }
+
+
+
+.foto-produk {
+    width:100%;
+    max-width:220px;
+    aspect-ratio:1 / 1;
+    overflow:hidden;
+    border-radius:12px;
+    margin:0 auto 10px;
+}
+
+.foto-produk img {
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  display:block;
+}
+  .foto-produk img[src*="foto-47.jpg"] {
+    transform:scale(1.4);
+}
+.foto-produk {
+    width:100%;
+    max-width:220px;
+    aspect-ratio:1 / 1;
+    overflow:hidden;
+    border-radius:12px;
+    margin:0 auto 10px;
+}
+
+.foto-produk img {
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:block;
+}
+
+aleri-foto .produk { padding:10px; }
+#galeri-foto .produk h3 { font-size:13px; min-height:34px; }
+.produk h3 { font-size:16px; min-height:38px; margin:9px 0; }
+.harga { color:#168344; font-weight:bold; font-size:17px; margin:8px 0 13px; }
+button { border:none; border-radius:25px; padding:11px 14px; font-weight:bold; cursor:pointer; }
+.btn-tambah { background:#176b3a; color:white; width:100%; }
+.keranjang,.form-pesan { background:white; margin:15px; padding:18px; border-radius:15px; }
+.item { border-bottom:1px solid #ddd; padding:12px 0; }
+.item-atas,.jumlah,.total { display:flex; justify-content:space-between; align-items:center; gap:10px; }
+.jumlah { justify-content:flex-start; margin-top:10px; flex-wrap:wrap; }
+.btn-kecil { background:#d9f5d8; color:#176b3a; }
+.btn-hapus { background:#ffe3e3; color:#bb2222; }
+.total { margin-top:18px; font-size:19px; font-weight:bold; color:#176b3a; }
+label { display:block; font-weight:bold; margin:15px 0 7px; }
+input,select,textarea { width:100%; padding:13px; border:1px solid #ccc; border-radius:9px; font-size:16px; }
+textarea { min-height:75px; }
+.btn-checkout { background:#20a653; color:white; width:100%; margin-top:20px; padding:15px; font-size:16px; }
+footer { background:#176b3a; color:white; text-align:center; padding:20px; }
+.catatan-menu { text-align:center; color:#55715c; font-size:13px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>🍹 BOGA RASA</h1>
+  <p>Jus dan Sop Buah Potong</p>
+  <p>Segar • Sehat • Nikmat</p>
+</header>
+
+<div class="banner">
+  <h2>Selamat Datang!</h2>
+  <p>Nikmati jus dan sop buah segar dari bahan pilihan berkualitas.</p>
+  <p>❤️ Dibuat segar setiap hari</p>
+</div>
+
+<section>
+  <h2 class="judul">🍓 MENU KAMI</h2>
+  <p class="catatan-menu">Pilih menu, lalu tekan tombol Tambah ke Keranjang.</p>
+  <div id="daftar-produk"></div>
+  <h2 class="judul" style="margin-top:30px">📸 GALERI FOTO PRODUK</h2>
+  <p class="catatan-menu">Seluruh foto produk yang sudah dikirim, dikelompokkan sesuai nama menu.</p>
+  <div id="galeri-foto" class="daftar-menu"></div>
+</section>
+
+<section>
+  <h2 class="judul">🛒 KERANJANG BELANJA</h2>
+  <div class="keranjang">
+    <div id="isi-keranjang">Keranjang masih kosong.</div>
+    <div class="total"><span>Total Belanja</span><span id="total">Rp0</span></div>
+  </div>
+</section>
+
+<section>
+  <h2 class="judul">📦 DATA PEMESANAN</h2>
+  <div class="form-pesan">
+    <label>Nama pelanggan</label>
+    <input id="nama" placeholder="Nama kamu">
+    <label>Jenis pesanan</label>
+    <select id="jenis" onchange="ubahJenis()">
+      <option value="Antar ke alamat">Pesan dan diantar</option>
+      <option value="Ambil sendiri di toko">Ambil sendiri di toko</option>
+    </select>
+    <div id="bagian-alamat">
+      <label>Alamat pengantaran</label>
+      <textarea id="alamat" placeholder="Alamat lengkap"></textarea>
+    </div>
+    <label>Catatan pesanan</label>
+    <textarea id="catatan" placeholder="Contoh: gula sedikit, tanpa es"></textarea>
+    <button class="btn-checkout" onclick="checkout()">💬 PESAN SEKARANG VIA WHATSAPP</button>
+  </div>
+</section>
+
+<footer>
+  <h3>🍹 BOGA RASA</h3>
+  <p>Jus dan Sop Buah Potong</p>
+  <p>Terima kasih sudah berbelanja!</p>
+</footer>
+
+<script>
+const nomorWA = "6285322034229";
+
+// Harga dan nama menu mengikuti daftar menu Boga Rasa yang dikirim.
+const produk = [
+  // SINGLE JUS
+  {id:1,kategori:"Single Jus",nama:"Jus Jeruk",emoji:"🍊",harga:10000,foto:"foto-15.jpg"},
+  {id:2,kategori:"Single Jus",nama:"Jus Wortel",emoji:"🥕",harga:10000,foto:"foto-19.jpg"},
+  {id:3,kategori:"Single Jus",nama:"Jus Tomat",emoji:"🍅",harga:10000,foto:"foto-26.jpg"},
+  {id:4,kategori:"Single Jus",nama:"Jus Lemon",emoji:"🍋",harga:10000,foto:"foto-01.jpg"},
+  {id:5,kategori:"Single Jus",nama:"Jus Pisang",emoji:"🍌",harga:10000,foto:"foto-29.jpg"},
+  {id:6,kategori:"Single Jus",nama:"Jus Semangka",emoji:"🍉",harga:10000,foto:"foto-25.jpg"},
+  {id:7,kategori:"Single Jus",nama:"Jus Pepaya",emoji:"🍈",harga:10000,foto:"foto-30.jpg"},
+  {id:8,kategori:"Single Jus",nama:"Jus Jambu",emoji:"🍐",harga:10000,foto:"foto-16.jpg"},
+  {id:9,kategori:"Single Jus",nama:"Jus Blimbing",emoji:"⭐",harga:10000,foto:"foto-21.jpg"},
+  {id:10,kategori:"Single Jus",nama:"Jus Melon",emoji:"🍈",harga:10000,foto:"foto-22.jpg"},
+  {id:11,kategori:"Single Jus",nama:"Jus Buah Naga",emoji:"🐉",harga:13000,foto:"foto-18.jpg"},
+  {id:12,kategori:"Single Jus",nama:"Jus Alpukat",emoji:"🥑",harga:13000,foto:"foto-47.jpg"},
+  {id:13,kategori:"Single Jus",nama:"Jus Mangga",emoji:"🥭",harga:13000,foto:"foto-17.jpg"},
+  {id:14,kategori:"Single Jus",nama:"Jus Sirsak",emoji:"🍈",harga:13000,foto:"foto-23.jpg"},
+  {id:15,kategori:"Single Jus",nama:"Jus Nanas",emoji:"🍍",harga:13000,foto:"foto-02.jpg"},
+  {id:16,kategori:"Single Jus",nama:"Jus Terong Belanda",emoji:"🍅",harga:13000,foto:"foto-26.jpg"},
+  {id:17,kategori:"Single Jus",nama:"Jus Strawberry",emoji:"🍓",harga:13000,foto:"foto-24.jpg"},
+  {id:18,kategori:"Single Jus",nama:"Jus Apel",emoji:"🍎",harga:15000,foto:"foto-31.jpg"},
+  {id:19,kategori:"Single Jus",nama:"Jus Pir",emoji:"🍐",harga:15000,foto:"foto-32.jpg"},
+  {id:20,kategori:"Single Jus",nama:"Jus Sunkis",emoji:"🍊",harga:15000,foto:"foto-27.jpg"},
+  {id:21,kategori:"Single Jus",nama:"Jus Kiwi",emoji:"🥝",harga:15000},
+
+  // KOMBINASI JUS
+  {id:22,kategori:"Kombinasi Jus",nama:"Buah Naga + Pisang",emoji:"🍹",harga:15000,foto:"foto-18.jpg"},
+  {id:23,kategori:"Kombinasi Jus",nama:"Buah Naga + Strawberry",emoji:"🍹",harga:15000,foto:"foto-18.jpg"},
+  {id:24,kategori:"Kombinasi Jus",nama:"Jambu + Jeruk",emoji:"🍹",harga:15000,foto:"foto-03.jpg"},
+  {id:25,kategori:"Kombinasi Jus",nama:"Jambu + Strawberry",emoji:"🍹",harga:15000,foto:"foto-04.jpg"},
+  {id:26,kategori:"Kombinasi Jus",nama:"Mangga + Strawberry",emoji:"🍹",harga:15000,foto:"foto-17.jpg"},
+  {id:27,kategori:"Kombinasi Jus",nama:"Mangga + Nanas",emoji:"🍹",harga:15000,foto:"foto-17.jpg"},
+  {id:28,kategori:"Kombinasi Jus",nama:"Mangga + Jeruk",emoji:"🍹",harga:15000,foto:"foto-17.jpg"},
+  {id:29,kategori:"Kombinasi Jus",nama:"Melon + Strawberry",emoji:"🍹",harga:15000,foto:"foto-05.jpg"},
+  {id:30,kategori:"Kombinasi Jus",nama:"Sirsak + Strawberry",emoji:"🍹",harga:15000,foto:"foto-06.jpg"},
+  {id:31,kategori:"Kombinasi Jus",nama:"Pisang + Strawberry",emoji:"🍹",harga:15000,foto:"foto-10.jpg"},
+  {id:32,kategori:"Kombinasi Jus",nama:"Blimbing + Strawberry",emoji:"🍹",harga:15000,foto:"foto-07.jpg"},
+  {id:33,kategori:"Kombinasi Jus",nama:"Wortel + Jeruk",emoji:"🍹",harga:15000,foto:"foto-08.jpg"},
+  {id:34,kategori:"Kombinasi Jus",nama:"Wortel + Tomat",emoji:"🍹",harga:15000,foto:"foto-14.jpg"},
+  {id:35,kategori:"Kombinasi Jus",nama:"Tomat + Jeruk",emoji:"🍹",harga:15000,foto:"foto-20.jpg"},
+
+  // JUS SPECIAL MIX
+  {id:37,kategori:"Jus Special Mix",nama:"Jambu + Apel + Lemon (Imunitas Stamina)",emoji:"🍹",harga:18000,foto:"foto-36.jpg"},
+  {id:38,kategori:"Jus Special Mix",nama:"Wortel + Lemon + Blimbing (Kolesterol)",emoji:"🍹",harga:18000,foto:"foto-12.jpg"},
+  {id:39,kategori:"Jus Special Mix",nama:"Wortel + Apel + Lemon (Hipertensi)",emoji:"🍹",harga:18000,foto:"foto-35.jpg"},
+  {id:40,kategori:"Jus Special Mix",nama:"Wortel + Lemon + Tomat (Kesehatan Jantung)",emoji:"🍹",harga:18000,foto:"foto-14.jpg"},
+
+  // SOP BUAH
+  {id:41,kategori:"Sop Buah",nama:"Sop Buah di Cup",emoji:"🍨",harga:13000,foto:"foto-41.jpg"},
+  {id:42,kategori:"Sop Buah",nama:"Sop Buah di Plastik",emoji:"🍉",harga:15000,foto:"foto-42.jpg"},
+
+  // Tambahan sesuai tulisan "Dll +1 = 3.000" pada daftar menu.
+  {id:43,kategori:"Tambahan",nama:"Tambahan 1 bahan kombinasi",emoji:"➕",harga:3000}
+];
+
+const galeriFoto = [
+  {src:"foto-01.jpg",nama:'Jus Lemon'},
+  {src:"foto-02.jpg",nama:'Jus Nanas'},
+  {src:"foto-03.jpg",nama:'Jus Jambu'},
+  {src:"foto-04.jpg",nama:'Jus Jambu'},
+  {src:"foto-05.jpg",nama:'Jus Melon Mix Strawberry'},
+  {src:"foto-06.jpg",nama:'Jus Sirsak Mix Strawberry'},
+  {src:"foto-07.jpg",nama:'Jus Pisang Mix Strawberry'},
+  {src:"foto-08.jpg",nama:'Jus Wortel Mix Jeruk'},
+  {src:"foto-09.jpg",nama:'Jus Tomat Mix Jeruk'},
+  {src:"foto-10.jpg",nama:'Jus Pisang Mix Strawberry'},
+  {src:"foto-11.jpg",nama:'Jus Jambu + Apel + Lemon'},
+  {src:"foto-12.jpg",nama:'Jus Wortel + Belimbing + Jeruk'},
+  {src:"foto-13.jpg",nama:'Jus Wortel + Apel + Lemon'},
+  {src:"foto-14.jpg",nama:'Jus Wortel + Lemon + Tomat'},
+  {src:"foto-15.jpg",nama:'Jus Jeruk'},
+  {src:"foto-16.jpg",nama:'Foto produk Boga Rasa'},
+  {src:"foto-17.jpg",nama:'Jus Mangga'},
+  {src:"foto-18.jpg",nama:'Jus Buah Naga'},
+  {src:"foto-19.jpg",nama:'Jus Wortel'},
+  {src:"foto-20.jpg",nama:'Jus Tomat Mix Jeruk'},
+  {src:"foto-21.jpg",nama:'Jus Belimbing'},
+  {src:"foto-22.jpg",nama:'Jus Melon'},
+  {src:"foto-23.jpg",nama:'Jus Sirsak'},
+  {src:"foto-24.jpg",nama:'Jus Strawberry'},
+  {src:"foto-25.jpg",nama:'Jus Semangka'},
+  {src:"foto-26.jpg",nama:'Jus Tomat'},
+  {src:"foto-27.jpg",nama:'Jus Lemon'},
+  {src:"foto-28.jpg",nama:'Jus Lemon'},
+  {src:"foto-29.jpg",nama:'Jus Pisang'},
+  {src:"foto-30.jpg",nama:'Jus Pepaya'},
+  {src:"foto-31.jpg",nama:'Jus Apel'},
+  {src:"foto-32.jpg",nama:'Jus Pir'},
+  {src:"foto-33.jpg",nama:'Jus Nanas'},
+  {src:"foto-34.jpg",nama:'Jus Wortel + Belimbing + Jeruk'},
+  {src:"foto-35.jpg",nama:'Jus Wortel + Apel + Lemon'},
+  {src:"foto-36.jpg",nama:'Jus Jambu + Apel + Lemon'},
+  {src:"foto-37.jpg",nama:'Jus Wortel + Belimbing + Jeruk'},
+  {src:"foto-38.jpg",nama:'Jus Wortel + Lemon + Tomat'},
+  {src:"foto-39.jpg",nama:'Sop Buah di Cup'},
+  {src:"foto-40.jpg",nama:'Sop Buah di Cup'},
+  {src:"foto-41.jpg",nama:'Sop Buah di Cup'},
+  {src:"foto-42.jpg",nama:'Sop Buah di Plastik'},
+  {src:"foto-43.jpg",nama:'Sop Buah di Plastik'},
+  {src:"foto-44.jpg",nama:'Sop Buah / Minuman Cup (foto asli)'},
+  {src:"foto-45.jpg",nama:'Sop Buah / Minuman Cup (foto asli)'},
+  {src:"foto-46.jpg",nama:'Sop Buah / Minuman Cup (foto asli)'},
+  {src:"foto-47.jpg",nama:'Sop Buah / Minuman Cup (foto asli)'}
+];
+
+let keranjang = {};
+
+function rupiah(angka) {
+  return "Rp" + angka.toLocaleString("id-ID");
+}
+
+function tampilProduk() {
+  const wadah = document.getElementById("daftar-produk");
+  const kategori = [...new Set(produk.map(p => p.kategori))];
+  let html = "";
+
+  kategori.forEach(k => {
+    html += `<h3 class="kategori">${k}</h3><div class="daftar-menu">`;
+    produk.filter(p => p.kategori === k).forEach(p => {
+      html += `
+        <div class="produk">
+          ${p.foto ? `<img class="foto-produk" src="${p.foto ? 'images/' + p.foto.split('/').pop() : ''}" alt="${p.nama}" loading="lazy">` : `<div class="buah">${p.emoji}</div>`}
+          <h3>${p.nama}</h3>
+          <p class="harga">${rupiah(p.harga)}</p>
+          <button class="btn-tambah" onclick="tambah(${p.id})">+ Tambah ke Keranjang</button>
+        </div>`;
+    });
+    html += `</div>`;
+  });
+
+  wadah.innerHTML = html;
+  const galeri = document.getElementById("galeri-foto");
+  if (galeri) {
+    galeri.innerHTML = galeriFoto.map(f => `
+      <div class="produk">
+        <img class="foto-produk" src="images/${f.src}" alt="${f.nama}" loading="lazy">
+        <h3>${f.nama}</h3>
+      </div>`).join("");
+  }
+}
+
+function tambah(id) {
+  keranjang[id] = (keranjang[id] || 0) + 1;
+  tampilKeranjang();
+}
+
+function ubahJumlah(id, perubahan) {
+  keranjang[id] = (keranjang[id] || 0) + perubahan;
+  if (keranjang[id] <= 0) delete keranjang[id];
+  tampilKeranjang();
+}
+
+function hapus(id) {
+  delete keranjang[id];
+  tampilKeranjang();
+}
+
+function tampilKeranjang() {
+  let html = "";
+  let total = 0;
+  let adaBarang = false;
+
+  produk.forEach(p => {
+    const jumlah = keranjang[p.id] || 0;
+    if (jumlah > 0) {
+      adaBarang = true;
+      const subtotal = jumlah * p.harga;
+      total += subtotal;
+      html += `
+        <div class="item">
+          <div class="item-atas">
+            <strong>${p.emoji} ${p.nama}</strong>
+            <strong>${rupiah(subtotal)}</strong>
+          </div>
+          <div class="jumlah">
+            <button class="btn-kecil" onclick="ubahJumlah(${p.id},-1)">−</button>
+            <strong>${jumlah}</strong>
+            <button class="btn-kecil" onclick="ubahJumlah(${p.id},1)">+</button>
+            <button class="btn-hapus" onclick="hapus(${p.id})">Hapus</button>
+          </div>
+        </div>`;
+    }
+  });
+
+  if (!adaBarang) html = "<p>Keranjang masih kosong. Silakan pilih produk.</p>";
+  document.getElementById("isi-keranjang").innerHTML = html;
+  document.getElementById("total").innerText = rupiah(total);
+}
+
+function ubahJenis() {
+  const jenis = document.getElementById("jenis").value;
+  document.getElementById("bagian-alamat").style.display =
+    jenis === "Antar ke alamat" ? "block" : "none";
+}
+
+function checkout() {
+  const nama = document.getElementById("nama").value.trim();
+  const jenis = document.getElementById("jenis").value;
+  const alamat = document.getElementById("alamat").value.trim();
+  const catatan = document.getElementById("catatan").value.trim();
+
+  if (!nama) {
+    alert("Silakan isi nama pelanggan.");
+    return;
+  }
+  if (jenis === "Antar ke alamat" && !alamat) {
+    alert("Silakan isi alamat pengantaran.");
+    return;
+  }
+
+  let total = 0;
+  let pesan = "";
+
+  produk.forEach(p => {
+    const jumlah = keranjang[p.id] || 0;
+    if (jumlah > 0) {
+      const subtotal = jumlah * p.harga;
+      total += subtotal;
+      pesan += p.nama + " x " + jumlah + " = " + rupiah(subtotal) + "\n";
+    }
+  });
+
+  if (total === 0) {
+    alert("Keranjang masih kosong. Pilih produk dahulu.");
+    return;
+  }
+
+  let teks =
+    "🍹 PESANAN BOGA RASA\n" +
+    "Jus dan Sop Buah Potong\n\n" +
+    "Nama: " + nama + "\n\n" +
+    "DETAIL PESANAN:\n" + pesan +
+    "\nTOTAL: " + rupiah(total) + "\n\n" +
+    "Jenis pesanan: " + jenis + "\n";
+
+  if (jenis === "Antar ke alamat") teks += "Alamat: " + alamat + "\n";
+  if (catatan) teks += "Catatan: " + catatan + "\n";
+  teks += "\nMohon konfirmasi pesanan dan ongkos kirim. Terima kasih.";
+
+   const url = "https://api.whatsapp.com/send?phone=" + nomorWA + "&text=" + encodeURIComponent(teks);
+
+window.location.href = url;
+}
+
+tampilProduk();
+tampilKeranjang();
+ubahJenis();
+</script>  
+
+<style>
+.pesan-online {
+  background: #10251b;
+  padding: 25px 12px;
+  margin-top: 30px;
+  text-align: center;
+  border-radius: 15px;
+}
+.neon-pesan {
+  font-size: 19px;
+  font-weight: bold;
+  animation: neonWarna 3s linear infinite;
+}
+@keyframes neonWarna {
+  0% { color:#ff4040; text-shadow:0 0 10px #ff4040; }
+  33% { color:#00ff80; text-shadow:0 0 10px #00ff80; }
+  66% { color:#ff9d00; text-shadow:0 0 10px #ff9d00; }
+  100% { color:#ff4040; text-shadow:0 0 10px #ff4040; }
+}
+.daftar-platform {
+  display:flex;
+  justify-content:center;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-top:20px;
+}
+.tombol-platform {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+  background:white;
+  padding:12px;
+  border-radius:12px;
+  text-decoration:none;
+  font-weight:bold;
+  font-size:14px;
+  min-width:105px;
+}
+.gofood { color:#e53935; }
+.grabfood { color:#008c45; }
+.shopeef { color:#ee4d2d; }
+</style>
+
+<section class="pesan-online">
+  <div class="neon-pesan">
+    Bisa pesan lewat GoFood, GrabFood &amp;
+    ShopeeFood juga loh!
+  </div>
+
+  <div class="daftar-platform">
+    <a class="tombol-platform gofood"
+       href="https://gofood.link/u/Blzxpw"
+       target="_blank">
+      🍴 GoFood
+    </a>
+
+    <a class="tombol-platform grabfood"
+       href="https://r.grab.com/o/tcEn0ESZ"
+       target="_blank">
+      🛍️ GrabFood
+    </a>
+
+    <a class="tombol-platform shopeef"
+       href="https://shopee.co.id/universal-link/now-food/shop/696890?deep_and_deferred=1&amp;shareChannel=copy_link"
+       target="_blank">
+      🛍️ ShopeeFood
+    </a>
+  </div>
+</section>
+
+</body>
+</html>
